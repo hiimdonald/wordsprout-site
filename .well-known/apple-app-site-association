@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["W63F5A277P.thirdly.WordSprout"],
+        "components": [
+          { "/": "/s", "comment": "Share code page" },
+          { "/": "/s/*", "comment": "Share code page" }
+        ]
+      }
+    ]
+  }
+}
