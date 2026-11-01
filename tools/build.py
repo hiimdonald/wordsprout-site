@@ -280,8 +280,8 @@ home = f"""
   </div>
   <div class="par-art">
     {screen("parent-home", "The Family screen: Maya has 5 Ready, 2 Almost and 2 that need practice, queen and wheel; Leo has 3 Ready, 1 Almost and 1, bug")}
-    <div class="widget-m float" style="--d: 0s;" role="img" aria-label="Medium Home Screen widget: Up next for Maya, Week 6 spelling, 5 of 12 bloomed, Practice">
-      <div style="flex: 1; min-width: 0;"><div class="k">UP NEXT · MAYA</div><div class="t">Week 6 spelling</div><div class="bars">{'<i class="on"></i>' * 5}{'<i></i>' * 7}</div><div class="m">5 of 12 bloomed</div></div>
+    <div class="widget-m float" style="--d: 0s;" role="img" aria-label="Medium Home Screen widget: Up next for Maya, Week 6 spelling, 5 of 12 ready, Practice">
+      <div style="flex: 1; min-width: 0;"><div class="k">UP NEXT · MAYA</div><div class="t">Week 6 spelling</div><div class="bars">{'<i class="on"></i>' * 5}{'<i></i>' * 7}</div><div class="m">5 of 12 ready</div></div>
       <div class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Practice</div>
     </div>
     <div class="widget-s float" style="--d: 1.5s;" role="img" aria-label="Small Home Screen widget: 7 words to review, Maya">
