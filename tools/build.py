@@ -265,7 +265,7 @@ home = f"""
   <div>
     <p class="eyebrow">For parents</p>
     <h2 id="par-title">See which words need practice</h2>
-    <p class="sub">Your Family screen shows a card for each child: the days they practiced this week, how many words are Ready and Almost, and which ones need practice.</p>
+    <p class="sub">Your Family screen shows a card for each learner: the days they practiced this week, how many words are Ready and Almost, and which ones need practice.</p>
     <div class="legend">
       <span class="chip"><i style="background: #D8D1BC;"></i>New · not practiced yet</span>
       <span class="chip"><i style="background: #E0A800;"></i>Learning · practiced in games</span>
@@ -298,9 +298,9 @@ home = f"""
   </div>
   <div class="modes">
     <div class="mode reveal">
-      <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.8 1.4 4.3 4"/></svg></span>My kids</h3>
-      <p>For parents helping one or more kids. Your phone opens to a parent home. Each child gets their own lists, world and progress.</p>
-      {checks(["Hand over your phone in Kid mode", 'Link each child’s own iPad or iPhone <span class="pro-mark">PRO</span>', "Two parents? Sign in on both phones and stay in sync"])}
+      <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.8 1.4 4.3 4"/></svg></span>Family</h3>
+      <p>For parents helping one or more kids. Your phone opens to a parent home. Each learner gets their own lists, world and progress.</p>
+      {checks(["Hand over your phone in Kid mode", 'Link each learner’s own iPad or iPhone <span class="pro-mark">PRO</span>', "Two parents? Sign in on both phones and stay in sync"])}
     </div>
     <div class="mode kid reveal" style="--d: .12s;">
       <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.7-3.8 3.3-6 6.5-6s5.8 2.2 6.5 6"/></svg></span>Just me</h3>
@@ -312,7 +312,7 @@ home = f"""
     <div class="fcard reveal">
       <div class="art">{screen("kid-home-trucks", "Kid mode on a parent’s phone: Hi, Maya, in the Monster trucks world, with her lists and a lock for grown-ups")}
         {bed(("", "#FF8FA3", 46, "left: 8%"), ("bud", "#B78CFF", 30, "left: 18%"), ("sprout", "#FF8FA3", 22, "right: 19%"), ("", "#6FB7FF", 40, "right: 8%"))}</div>
-      <div class="body"><h3>Hand over your phone without worry</h3><p>Tap Kid mode at the top of your child’s page. They see only their own lists and world, and can’t change a thing. Grown-ups unlock with Face ID or a passcode.</p></div>
+      <div class="body"><h3>Hand over your phone without worry</h3><p>Tap Kid mode at the top of your learner’s page. They see only their own lists and world, and can’t change a thing. Grown-ups unlock with Face ID or a passcode.</p></div>
     </div>
     <div class="fcard reveal" style="--d: .12s;">
       <div class="art blue">{screen("ipad-kid-home", "Maya’s linked iPad in the Galaxy world: Up next, her week, and Practice and Take test for Week 6 spelling", "ipad", w=1000, h=656)}
@@ -403,18 +403,18 @@ home = f"""
 """
 
 GUIDES = [
-    ("Getting started", ["Open WordSprout and answer “Who’s practicing?”. Choose Just me or My kids.",
-        "Name your first child when asked. Add more later with + › Add a child.",
+    ("Getting started", ["Open WordSprout and answer “Who’s practicing?”. Choose Just me or Family.",
+        "Name your first learner when asked. Add more later with + › Add a learner.",
         "Make a list with New list, then add this week’s spelling words.",
         "Your newest list is this week’s list automatically. You can add a test date.",
-        "Open your child’s page, tap Kid mode at the top, then hand over the phone."]),
-    ("Pick a world", ["Open your child’s page, tap Edit, then World.",
+        "Open your learner’s page, tap Kid mode at the top, then hand over the phone."]),
+    ("Pick a world", ["Open your learner’s page, tap Edit, then World.",
         "Pick Garden, Dino island, Galaxy or Monster trucks. Every device in your family shows the same world.",
-        "On a linked iPad, a child with no world yet sees Pick your world on their own tab and can choose it there.",
+        "On a linked iPad, a learner with no world yet sees Pick your world on their own tab and can choose it there.",
         "Each word on this week’s list grows through four steps: a seed to a flower, an egg to a dino, stardust to a planet, or a wheel to a truck. Tap one to hear its word.",
         "Water 3 words (Warm, Power up or Tune up in the other worlds) is a one-minute round on the words that need it most. There are no streaks, and nothing wilts on a day off.",
         "Changing worlds only changes the pictures. Every word keeps its progress, and milestones stay earned."]),
-    ("Add this week’s words", ["Open your child’s list, or make a new one with New list.",
+    ("Add this week’s words", ["Open your learner’s list, or make a new one with New list.",
         "To type a word, tap Add word and press Return to add the next one.",
         "To use a list from a message or email, copy it, tap Paste a list, and check the words.",
         "To scan paper, tap Photo, choose a picture of the spelling list, and check the words it read. Photo scanning needs WordSprout Pro.",
@@ -423,35 +423,35 @@ GUIDES = [
         "Tap Record, say the word, then tap Stop recording.",
         "Tap Play to listen back.", "To redo it, tap Record again. The new recording replaces the old one.",
         "To remove it, tap Remove recording. The word goes back to the device voice."]),
-    ("Hand your phone to your child", ["Kid mode is part of My kids. Switch to it in Settings under How WordSprout is used.",
-        "Open your child’s page and tap Kid mode at the top, next to their picture.",
-        "Your child sees only their own lists and games, and can’t change anything.",
+    ("Hand your phone to your learner", ["Kid mode is part of Family. Switch to it in Settings under How WordSprout is used.",
+        "Open your learner’s page and tap Kid mode at the top, next to their picture.",
+        "Your learner sees only their own lists and games, and can’t change anything.",
         "To leave kid mode, tap Grown-ups, then use Face ID or your passcode, or answer the question.",
         "Kid mode stays on even if the app closes, until a grown-up unlocks it."]),
-    ("Link a child’s device", ["Sign in to your account on your device. Linking devices needs WordSprout Pro.",
-        "Open Settings, tap Linked devices, then tap Link a device.", "Choose which children use that device.",
-        "On the child’s device, open WordSprout, choose “This is my kid’s device”, and scan the code on your device.",
+    ("Link a learner’s device", ["Sign in to your account on your device. Linking devices needs WordSprout Pro.",
+        "Open Settings, tap Linked devices, then tap Link a device.", "Choose which learners use that device.",
+        "On the learner’s device, open WordSprout, choose “This is my kid’s device”, and scan the code on your device.",
         "Their lists and recordings appear there. To rename or remove a device, open it in Linked devices."]),
     ("How words grow", ["Every word moves through four steps: New, Learning, Almost and Ready. Bars next to each word show its step.",
         "Games are practice. Playing a word starts it as Learning.",
-        "Practice is a few games, then a Spelling check: your child hears up to 5 words and types each one with no hints. Words that need it most come first. Written and typed spelling tests count the same way.",
+        "Practice is a few games, then a Spelling check: your learner hears up to 5 words and types each one with no hints. Words that need it most come first. Written and typed spelling tests count the same way.",
         "Almost: spelled right in a Spelling check on one day. Ready: spelled right in a Spelling check on two different days. Mistakes in games and tests never take Ready away.",
         "Needs practice (the orange flag): missed in the last Spelling check, or missed more often than right in recent games and tests. One correct Spelling check clears it.",
         "If a Ready word is missed in a Spelling check, it goes back to Almost and gets the Needs practice flag. Spelling it right on another day makes it Ready again.",
-        "On your child’s page, tap a day in the week for minutes practiced, games played, scores and missed words."]),
-    ("Practice reminders", ["Open Settings and tap your child’s name. In Just me, the reminder is in Settings itself.",
+        "On your learner’s page, tap a day in the week for minutes practiced, games played, scores and missed words."]),
+    ("Practice reminders", ["Open Settings and tap your learner’s name. In Just me, the reminder is in Settings itself.",
         "Turn on Remind each day.", "Pick the time that suits your family.",
-        "The reminder shows on every device linked to that child. Turn on “Also remind me on this phone” to get it too.",
+        "The reminder shows on every device linked to that learner. Turn on “Also remind me on this phone” to get it too.",
         "If nothing arrives, allow notifications for WordSprout in your device settings."]),
 ]
 
 FAQ = [
     ("Who is WordSprout for?", "Kids in kindergarten through 5th grade practicing their weekly spelling and sight words, and the grown-ups who help them. It works for any word list, so adults can use Just me for their own words too."),
-    ("Is it free?", "Yes. Lists, games, tests, recordings, all four worlds, kid mode, reminders and progress are free. WordSprout Pro is a one-time purchase of $9.99 that adds linked child devices, cloud sync, sharing lists with a code and photo scanning."),
+    ("Is it free?", "Yes. Lists, games, tests, recordings, all four worlds, kid mode, reminders and progress are free. WordSprout Pro is a one-time purchase of $9.99 that adds linked learner devices, cloud sync, sharing lists with a code and photo scanning."),
     ("Are there streaks?", "No. Nothing wilts or is lost on a day off, and milestones count days practiced in total, never in a row."),
     ("Two parents want to use it. How?", "Sign in to the same WordSprout account on both phones. Lists, recordings, progress and this week’s list stay in sync."),
     ("I bought Pro before. How do I get it back?", "Open Settings and tap Restore Purchases, signed in with the same Apple ID you used to buy it."),
-    ("Will updating lose my lists or recordings?", "No. Updating keeps your lists, recordings, children and past results. After updating to 3.5, each child’s world is the Garden until you pick another. Results from before 3.0 stay in your history; words earn Ready again with two correct days."),
+    ("Will updating lose my lists or recordings?", "No. Updating keeps your lists, recordings, learners and past results. After updating to 3.5, each learner’s world is the Garden until you pick another. Results from before 3.0 stay in your history; words earn Ready again with two correct days."),
     ("How do I delete my account?", "Open Settings, sign in if needed, and choose Delete account. This removes your account and synced data. Lists stored only on your device stay until you delete them or the app."),
 ]
 
@@ -463,7 +463,7 @@ TOPICS = [
     ("Type, paste or photo", "#2F6FD6", "M12 5v14M5 12h14"),
     ("Or use the device voice", "#7C4DFF", "M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3"),
     ("Kid mode", "#C2255C", "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"),
-    ("Your child’s own iPad", "#0F8A7E", "M7 3h10v18H7zM11 18h2"),
+    ("Your learner’s own iPad", "#0F8A7E", "M7 3h10v18H7zM11 18h2"),
     ("New to Ready", "#C47A00", "M5 19V11M12 19V5M19 19v-6"),
     ("A daily nudge", "#D9480F", "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"),
 ]
@@ -520,8 +520,8 @@ privacy = f"""
   <p>This policy explains what WordSprout collects, how it is used, and the choices you have.</p>
   <h2>Data we collect</h2>
   {ul(["Account info (email, name, and authentication identifiers).",
-       "Children's names. Photos you add for a child stay on your device and are never uploaded.",
-       "Word lists, test results, practice results, and which words each child spelled correctly, with the time.",
+       "Learners' names. Photos you add for a learner stay on your device and are never uploaded.",
+       "Word lists, test results, practice results, and which words each learner spelled correctly, with the time.",
        "Audio recordings you create in the app.",
        "Reminder times and the names of linked devices.",
        "Purchase entitlement status for Pro unlock and restore flows.",
@@ -530,9 +530,9 @@ privacy = f"""
   {ul(["Provide app features like tests, progress, cloud sync, linked devices, reminders, and Pro unlock access.",
        "Find and fix errors.", "Respond to support requests."])}
   <p class="callout">WordSprout has no ads, no analytics, and no tracking.</p>
-  <h2>Linked child devices</h2>
-  {ul(["A child's device you link signs in without an email or Apple ID. It gets an anonymous identifier tied to your account.",
-       "It receives only the lists and progress of the children you choose, and sends their practice results back to you.",
+  <h2>Linked learner devices</h2>
+  {ul(["A learner's device you link signs in without an email or Apple ID. It gets an anonymous identifier tied to your account.",
+       "It receives only the lists and progress of the learners you choose, and sends their practice results back to you.",
        "Unlinking a device stops its updates and hides your family's lists on it. They stay on the device so practice saved offline isn't lost if you link it again; deleting WordSprout from the device removes them."])}
   <h2>Cloud sync and providers</h2>
   {ul(["Supabase stores your account data and synced content.",
