@@ -1,0 +1,9 @@
+<!doctype html>
+<!-- The site icons (apple-touch-icon.png, favicon.png), drawn like the app icon: the felt bee on sky felt. Render: python3 tools/share.py -->
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; }
+  body { width: 180px; height: 180px; overflow: hidden; background: #80C7F7 url(sky-felt.webp) center / cover; }
+  body.round { border-radius: 40px; background-clip: padding-box; }
+  img { position: absolute; left: 6px; top: 8px; width: 168px; filter: drop-shadow(0 4px 5px rgba(0,40,80,.3)); }
+</style></head>
+<body><img src="../img/bee-hello.webp" alt=""><script>if (location.hash === "#round") document.body.className = "round";</script></body></html>
