@@ -39,13 +39,13 @@ def page(path, title, description, body, current=""):
 <meta name="apple-itunes-app" content="app-id=6741597283">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://wordsprout.co/img/share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The WordSprout bee waving beside a flower, a baby dino, a monster truck and a planet">
+<meta property="og:image" content="https://wordsprout.co/img/share.jpg?v=2">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The WordSprout bee waving over flowers, dinos, monster trucks and planets: Spelling practice for this week’s list">
 <meta property="og:url" content="https://wordsprout.co{current or path}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wordsprout.co/img/share.jpg">
+<meta name="twitter:image" content="https://wordsprout.co/img/share.jpg?v=2">
 <meta name="theme-color" content="#FFD60A">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -60,7 +60,7 @@ def page(path, title, description, body, current=""):
 <div class="ws">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap hdr-in">
-  <a class="brand" href="/"><img src="/img/bee.png" alt="" width="42" height="42">WordSprout</a>
+  <a class="brand" href="/"><img src="/img/bee-mark.webp" alt="" width="42" height="42">WordSprout</a>
   <nav class="nav" aria-label="Main">{links}</nav>
   <a class="btn btn-sm" href="{APP_STORE}">Get the app</a>
 </div></header>
@@ -68,7 +68,7 @@ def page(path, title, description, body, current=""):
 {body}
 </main>
 <footer class="ftr"><div class="wrap ftr-in">
-  <a class="brand" href="/"><img src="/img/bee.png" alt="" width="32" height="32">WordSprout</a>
+  <a class="brand" href="/"><img src="/img/bee-mark.webp" alt="" width="32" height="32">WordSprout</a>
   <nav aria-label="Footer"><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
   <span>© 2026 WordSprout</span>
 </div></footer>
@@ -105,17 +105,47 @@ FLOWER_KINDS = ["", "bud", "", "sprout", "", "", "bud", "", "sprout", "", "", "b
 FLOWER_HEIGHTS = [52, 40, 60, 28, 46, 56, 38, 50, 26, 58, 44, 36, 54, 48, 30, 56, 42, 50]
 
 
+# Felt flowers from the app's Garden world (img/garden, 128 px WebP from Assets.xcassets/Worlds/garden/characters):
+# the color picks the flower, the kind picks its step (sprout, bud or bloom), and each stands on its own soil mound.
+FLOWER_ART = {"#FF8FA3": "tulip", "#B78CFF": "lavender", "#FF9F43": "daffodil", "#6FB7FF": "bluebell",
+              "#FF6B6B": "poppy", "#FFFFFF": "daisy", "#F78FD0": "iris", "#FFD60A": "sunflower"}
+FLOWER_STEP = {"sprout": 2, "bud": 3, "": 4}
+
+
 def flower(kind="", color="#FF8FA3", height=44, delay=0.0, style=""):
-    return (f'<span class="{("fl " + kind).strip()}" style="--c: {color}; --h: {height}px; --d: {delay:.2f}s;{style}">'
-            f'<i class="stem"></i><i class="bloom"></i></span>')
+    h = round(height * 1.6)
+    return (f'<img class="fl" src="/img/garden/{FLOWER_ART.get(color, "tulip")}_{FLOWER_STEP[kind]}.webp" alt="" '
+            f'width="{round(h * 2 / 3)}" height="{h}" loading="lazy" decoding="async" style="--d: {delay:.2f}s;{style}">')
 
 
 def meadow(count=18, scale=1.0, grow=True, soil=True):
     """A row of flowers along a strip of soil. The same every build, so rebuilding changes nothing."""
     row = "".join(flower(FLOWER_KINDS[i % 18], FLOWER_COLORS[(i * 3) % 7], round(FLOWER_HEIGHTS[i % 18] * scale),
                          0.15 + ((i * 7) % 18) * 0.07) for i in range(count))
-    return (f'<div class="meadow{" grow" if grow else ""}" aria-hidden="true"><div class="meadow-row">{row}</div>'
-            f'{"<div class=\"soil\"></div>" if soil else ""}</div>')
+    return (f'<div class="meadow{" grow" if grow else ""}{"" if soil else " bare"}" aria-hidden="true">'
+            f'<div class="meadow-row">{row}</div>{"<div class=\"soil\"></div>" if soil else ""}</div>')
+
+
+# The closing band: characters from all four worlds (img/cast, 240 px WebP from Assets.xcassets/Worlds) planted on a
+# soft hill, framing the button, with a few world visitors flying. (art, height in px, left edge in %, and "m" for the
+# middle ones that small windows leave out, "p" for ones phones leave out.) Ground art is 2:3; the flying visitors are square and placed by top instead.
+CTA_CAST = [("garden_sunflower", 150, -2), ("dino_longneck", 150, 5, "p"), ("garden_tulip", 108, 13), ("trucks_pickup", 96, 18.5),
+            ("garden_lavender", 74, 26, "m"), ("galaxy_star", 62, 32, "m"), ("trucks_bubble", 66, 62.5, "m"),
+            ("garden_bluebell", 76, 68, "m"), ("galaxy_ringed", 100, 73.5, "p"), ("garden_daisy", 104, 79.5),
+            ("trucks_dump", 116, 84), ("dino_trex", 146, 91)]
+CTA_FLYERS = [("garden_visitor_2", 64, "left: 9%; top: 18%;"), ("galaxy_visitor_1", 72, "right: 8%; top: 12%;"),
+              ("dino_visitor_1", 58, "right: 13%; top: 40%;"), ("trucks_visitor_1", 50, "left: 15%; top: 44%;")]
+
+
+def cta_garden():
+    ground = "".join(
+        f'<img class="gp{" " + g[3] if len(g) > 3 else ""}" src="/img/cast/{g[0]}.webp" alt="" width="{round(g[1] * 2 / 3)}" '
+        f'height="{g[1]}" loading="lazy" decoding="async" style="left: {g[2]}%; --d: {i * .06:.2f}s;">'
+        for i, g in enumerate(CTA_CAST))
+    air = "".join(
+        f'<img class="fly float" src="/img/cast/{f}.webp" alt="" width="{h}" height="{h}" loading="lazy" decoding="async" '
+        f'style="{pos} --d: {i * 1.3:.1f}s;">' for i, (f, h, pos) in enumerate(CTA_FLYERS))
+    return f'<div class="cta-garden" aria-hidden="true">{air}<div class="hill"></div>{ground}</div>'
 
 
 def bed(*plants):
@@ -285,7 +315,7 @@ home = f"""
       <div class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Practice</div>
     </div>
     <div class="widget-s float" style="--d: 1.5s;" role="img" aria-label="Small Home Screen widget: 7 words to review, Maya">
-      <img src="/img/bee.png" alt="" width="28" height="28" loading="lazy"><div class="n">7</div><div class="l">words to review</div><div class="m">Maya</div>
+      <img src="/img/bee-mark.webp" alt="" width="28" height="28" loading="lazy"><div class="n">7</div><div class="l">words to review</div><div class="m">Maya</div>
     </div>
   </div>
 </div></section>
@@ -343,7 +373,7 @@ home = f"""
       <div class="cq"><div class="qr"><svg viewBox="0 0 25 25" aria-hidden="true" shape-rendering="crispEdges"><path d="{qr_path()}" fill="#1C1C1E"/></svg></div><div><small>Scan, or get WordSprout and tap Use a code</small><div class="code">K7Q MRT</div></div></div>
     </div>
     <div class="phone phone-scan"><div class="scan-screen" role="img" aria-label="The wordsprout.co share page on a phone: A spelling list for you, code K7Q MRT, Open in WordSprout">
-      <div class="ss-top"><img src="/img/bee.png" alt="" width="22" height="22"><b>A spelling list for you</b></div>
+      <div class="ss-top"><img src="/img/bee-mark.webp" alt="" width="22" height="22"><b>A spelling list for you</b></div>
       <div class="ss-soil"></div>
       <div class="ss-card"><small>Your code</small><span class="c2">K7Q MRT</span><span class="ob">Open in WordSprout</span><span class="og">Get WordSprout</span></div>
       <div class="ss-steps"><i></i><i></i><i></i></div>
@@ -393,11 +423,11 @@ home = f"""
 
 <section class="sec tight" id="get" aria-labelledby="cta-title"><div class="wrap">
   <div class="cta-band">
-    <img class="bee" src="/img/bee.png" alt="" width="88" height="88" loading="lazy">
+    <img class="bee" src="/img/bee-hello.webp" alt="" width="150" height="150" loading="lazy">
     <h2 id="cta-title">Ready for this week’s list?</h2>
     <p>Free to start on iPhone and iPad. No ads, no tracking, just practice.</p>
     {STORE_BUTTON}
-    {meadow(18, scale=.7, grow=False, soil=False)}
+    {cta_garden()}
   </div>
 </div></section>
 """
@@ -502,7 +532,7 @@ support = f"""
         {"".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)}
       </div>
       <div class="contact" id="contact">
-        <img src="/img/bee.png" alt="" width="72" height="72" loading="lazy">
+        <img src="/img/bee-hello.webp" alt="" width="88" height="88" loading="lazy">
         <div><h2>Still stuck?</h2><p>Email <a href="mailto:{EMAIL}" style="font-weight: 800;">{EMAIL}</a> with your device (for example, iPhone 16 or iPad), your iOS version and what happened. A screenshot helps a lot.</p></div>
       </div>
     </div>
